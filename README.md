@@ -119,8 +119,6 @@ function throttle(delay: number, fn: (this: any, ...a: any[]) => void) {
 
 </details>
 
-Since version 0.9.0, `zipAndDeploy` resolves with [IZipDeploySummary].
-
 ### 7-zip Archives
 
 When using `zipFile` with `.7z` file extension, it automatically changes the compression to 7-zip.
@@ -137,4 +135,4 @@ within `cmd.after`, where `-y` is to avoid input prompts.
 [onCmdOutput]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L127
 [onUploadStep]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L146
 [ISftpZipDeployConfig]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L10
-[IZipDeploySummary]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L152
+
