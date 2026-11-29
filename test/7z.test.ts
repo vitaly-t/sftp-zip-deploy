@@ -145,8 +145,8 @@ test('zipAndDeploy creates, uploads, and reports a 7z archive', async (t) => {
     ]);
     assert.equal(typeof sftp.fastPutCalls[0][2].step, 'function');
     assert.deepEqual(uploadSteps, [
-        {percent: 50, total: 2, zt: '7z'},
-        {percent: 100, total: 4, zt: '7z'}
+        {percent: 50, total: 2},
+        {percent: 100, total: 4}
     ]);
     assert.equal(sftp.endCalls, 1);
 });
