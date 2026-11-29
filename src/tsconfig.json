@@ -8,7 +8,8 @@
     "ignoreDeprecations": "6.0",
     "outDir": "../dist",
     "declaration": true,
-    "stripInternal": true
+    "stripInternal": true,
+    "strictBindCallApply": true
   },
   "include": [
     "**/*.ts"

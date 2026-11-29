@@ -65,7 +65,7 @@ export async function zipAndDeploy(cfg: ISftpZipDeployConfig): Promise<IZipDeplo
                 const percent = total > 0
                     ? Math.min(100, parseFloat((100 * transferred / total).toFixed(2)))
                     : 0;
-                cfg.onUploadStep?.call(cfg, {percent, total: transferred, zt});
+                cfg.onUploadStep?.call(cfg, {percent, total: transferred});
             }
         });
         cfg.onZipDeployed?.call(cfg, {remotePath, size, zt});
