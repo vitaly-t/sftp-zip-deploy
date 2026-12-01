@@ -1,6 +1,6 @@
-import {ConnectOptions} from 'ssh2-sftp-client';
-import {ZipArchiveOptions} from 'zip-a-folder';
-import {I7zipOptions} from './7z.js';
+import type {SftpConnectConfig} from 'ssh2-sftp-client';
+import type {ZipArchiveOptions} from 'zip-a-folder';
+import type {I7zipOptions} from './7z.js';
 
 export type ZipType = 'zip' | '7z';
 
@@ -11,7 +11,7 @@ export interface ISftpZipDeployConfig {
     /**
      * Connection parameters for SFTP + SSH2.
      */
-    cn: ConnectOptions;
+    cn: SftpConnectConfig;
 
     /**
      * Source directory (on the local machine).
@@ -184,3 +184,8 @@ export interface IZipDeploySummary {
      */
     duration: number;
 }
+
+/**
+ * @deprecated Use SftpConnectConfig from ssh2-sftp-client instead.
+ */
+export type ConnectOptions = SftpConnectConfig;

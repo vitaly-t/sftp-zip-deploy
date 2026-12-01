@@ -1,15 +1,17 @@
-import {ISftpZipDeployConfig, IZipDeploySummary, ZipType} from './types.js';
+import type {ISftpZipDeployConfig, IZipDeploySummary, ZipType} from './types.js';
 import SftpClient from 'ssh2-sftp-client';
 import {stat, mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {executeCommand, fixWindowsPath} from './utils.js';
-import {zip, ZipArchiveOptions} from 'zip-a-folder';
-import {I7zipOptions, pack7z} from './7z.js';
+import {zip} from 'zip-a-folder';
+import type {ZipArchiveOptions} from 'zip-a-folder';
+import {pack7z} from './7z.js';
+import type {I7zipOptions} from './7z.js';
 import fs from 'fs/promises';
 
-export {I7zipOptions} from './7z.js';
-export {ISftpZipDeployConfig, IZipDeploySummary, ZipType} from './types.js';
-export type {ConnectOptions} from 'ssh2-sftp-client';
+export type {I7zipOptions} from './7z.js';
+export type {ISftpZipDeployConfig, IZipDeploySummary, ZipType, ConnectOptions} from './types.js';
+export type {SftpConnectConfig} from 'ssh2-sftp-client';
 
 // Best all-around (131072 / 128 KB).
 // Recommended by Files.com and ExaVault as the safest starting point

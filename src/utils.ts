@@ -1,5 +1,5 @@
-import SftpClient from 'ssh2-sftp-client';
-import {Client as SSH2Client} from 'ssh2';
+import type SftpClient from 'ssh2-sftp-client';
+import type {Client as SSH2Client} from 'ssh2';
 
 /**
  * Executes SSH2 command.
@@ -7,10 +7,10 @@ import {Client as SSH2Client} from 'ssh2';
  * @internal
  */
 export function executeCommand(sftp: SftpClient, cmd: string, output: (err?: Buffer, std?: Buffer) => void): Promise<void> {
-    const client = (sftp as any).client as SSH2Client; // overriding ssh2-sftp-client (see issue #595 there)
+    const client = sftp.client as SSH2Client;
     if (client?.constructor?.name !== 'Client') {
-        // because as per #595, the author refuses to make the underlying SSH2 client available;
-        // so we run explicit check for SSH2 layer compatibility here.
+        // ssh2-sftp-client exposes its underlying SSH2 client in its public type
+        // definitions; retain this runtime check for unexpected incompatible versions.
         throw new Error(`Compatibility issue with "ssh2-sftp-client" version`);
     }
     return new Promise((resolve, reject) => {
@@ -59,7 +59,7 @@ export function executeCommand(sftp: SftpClient, cmd: string, output: (err?: Buf
 }
 
 /**
- * Fixes Windows paths, by replacing every '\' with '/'
+ * Fixes Windows paths, by replacing every '\\' with '/'
  *
  * @internal
  */
