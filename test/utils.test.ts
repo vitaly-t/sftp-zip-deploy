@@ -68,8 +68,6 @@ class MockSSH extends SSH2Client {
 
     constructor() {
         super();
-        // executeCommand checks client.constructor.name, so expose the ssh2
-        // Client constructor while keeping the mock's exec implementation.
         Object.defineProperty(this, 'constructor', {value: SSH2Client});
         Object.defineProperty(this, 'exec', {
             configurable: true,
@@ -107,9 +105,6 @@ function mockClientMethods(sftp: MockSftp, ssh: MockSSH): () => void {
     replace(SftpClient.prototype, 'fastPut', sftp.fastPut.bind(sftp));
     replace(SftpClient.prototype, 'end', sftp.end.bind(sftp));
 
-    // Direct executeCommand unit tests use MockSftp; the integration-style
-    // zipAndDeploy tests use the real SftpClient, whose underlying SSH2
-    // client's exec method is replaced below.
     sftp.client = ssh;
     replace(SSH2Client.prototype, 'exec', ssh.exec.bind(ssh));
 
@@ -279,11 +274,11 @@ test('executeCommand rejects abnormal and non-zero exit codes', async (t) => {
     });
 });
 
-test('executeCommand rejects incompatible ssh2-sftp-client versions', () => {
+test('executeCommand rejects when the SSH client is unavailable', async () => {
     const sftp = new MockSftp();
-    assert.throws(
-        () => executeCommand(sftp as unknown as SftpClient, 'uname', () => undefined),
-        /Compatibility issue with "ssh2-sftp-client" version/
+    await assert.rejects(
+        executeCommand(sftp as unknown as SftpClient, 'uname', () => undefined),
+        TypeError
     );
 });
 
