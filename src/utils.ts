@@ -1,5 +1,4 @@
 import type SftpClient from 'ssh2-sftp-client';
-import type {Client as SSH2Client} from 'ssh2';
 
 /**
  * Executes SSH2 command.
@@ -7,14 +6,8 @@ import type {Client as SSH2Client} from 'ssh2';
  * @internal
  */
 export function executeCommand(sftp: SftpClient, cmd: string, output: (err?: Buffer, std?: Buffer) => void): Promise<void> {
-    const client = sftp.client as SSH2Client;
-    if (client?.constructor?.name !== 'Client') {
-        // ssh2-sftp-client exposes its underlying SSH2 client in its public type
-        // definitions; retain this runtime check for unexpected incompatible versions.
-        throw new Error(`Compatibility issue with "ssh2-sftp-client" version`);
-    }
     return new Promise((resolve, reject) => {
-        client.exec(cmd, (err, stream) => {
+        sftp.client.exec(cmd, (err, stream) => {
             if (err) {
                 return reject(err);
             }
