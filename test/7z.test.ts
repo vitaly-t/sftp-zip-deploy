@@ -4,8 +4,8 @@ import path from 'node:path';
 import test from 'node:test';
 import {mkdtemp, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import SftpClient from 'ssh2-sftp-client';
-import {pack7z, patch7zDir} from '../dist/7z.js';
-import {zipAndDeploy, type ZipType} from '../dist/index.js';
+import {pack7z, patch7zDir} from '../src/7z.ts';
+import {zipAndDeploy, type ZipType} from '../src/index.ts';
 
 async function fixture(): Promise<{ root: string; dir: string; archive: string }> {
     const root = await mkdtemp(path.join(os.tmpdir(), 'sftp-zip-deploy-7z-'));

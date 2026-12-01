@@ -1,6 +1,6 @@
 import type {SftpConnectConfig} from 'ssh2-sftp-client';
 import type {ZipArchiveOptions} from 'zip-a-folder';
-import type {I7zipOptions} from './7z.js';
+import type {I7zipOptions} from './7z.ts';
 
 export type ZipType = 'zip' | '7z';
 

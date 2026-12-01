@@ -1,16 +1,16 @@
-import type {ISftpZipDeployConfig, IZipDeploySummary, ZipType} from './types.js';
+import type {ISftpZipDeployConfig, IZipDeploySummary, ZipType} from './types.ts';
 import SftpClient from 'ssh2-sftp-client';
 import {stat, mkdir} from 'node:fs/promises';
 import path from 'node:path';
-import {executeCommand, fixWindowsPath} from './utils.js';
+import {executeCommand, fixWindowsPath} from './utils.ts';
 import {zip} from 'zip-a-folder';
 import type {ZipArchiveOptions} from 'zip-a-folder';
-import {pack7z} from './7z.js';
-import type {I7zipOptions} from './7z.js';
+import {pack7z} from './7z.ts';
+import type {I7zipOptions} from './7z.ts';
 import fs from 'fs/promises';
 
-export type {I7zipOptions} from './7z.js';
-export type {ISftpZipDeployConfig, IZipDeploySummary, ZipType} from './types.js';
+export type {I7zipOptions} from './7z.ts';
+export type {ISftpZipDeployConfig, IZipDeploySummary, ZipType} from './types.ts';
 export type {SftpConnectConfig} from 'ssh2-sftp-client';
 
 // Best all-around (131072 / 128 KB).
