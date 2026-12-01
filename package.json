@@ -1,6 +1,6 @@
 {
   "name": "sftp-zip-deploy",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Zip and deploy a folder via SFTP",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
