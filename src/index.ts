@@ -10,7 +10,7 @@ import type {I7zipOptions} from './7z.js';
 import fs from 'fs/promises';
 
 export type {I7zipOptions} from './7z.js';
-export type {ISftpZipDeployConfig, IZipDeploySummary, ZipType, ConnectOptions} from './types.js';
+export type {ISftpZipDeployConfig, IZipDeploySummary, ZipType} from './types.js';
 export type {SftpConnectConfig} from 'ssh2-sftp-client';
 
 // Best all-around (131072 / 128 KB).

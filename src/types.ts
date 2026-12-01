@@ -184,8 +184,3 @@ export interface IZipDeploySummary {
      */
     duration: number;
 }
-
-/**
- * @deprecated Use SftpConnectConfig from ssh2-sftp-client instead.
- */
-export type ConnectOptions = SftpConnectConfig;
