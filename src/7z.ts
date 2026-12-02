@@ -45,10 +45,12 @@ export function pack7z(srcDir: string, zipPath: string, opt?: I7zipOptions): Pro
             args.push('-aoa', '-bsp1');
         }
         args.push(zipPath, patch7zDir(srcDir)); // the last arguments
-        let lastProgress = 0;
+        let lastProgress = -1;
         const notifyProgress = (percent: number) => {
-            lastProgress = percent;
-            opt?.onProgress?.(percent);
+            if (percent !== lastProgress) {
+                lastProgress = percent;
+                opt?.onProgress?.(percent);
+            }
         };
         const proc = spawn(path7z, args, {windowsHide: true});
         const removeListeners = () => {
@@ -67,7 +69,7 @@ export function pack7z(srcDir: string, zipPath: string, opt?: I7zipOptions): Pro
             removeListeners();
             switch (code) {
                 case 0:
-                    if (tracking && lastProgress < 100) {
+                    if (tracking) {
                         notifyProgress(100);
                     }
                     resolve({count});
