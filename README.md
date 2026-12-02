@@ -130,6 +130,11 @@ while for zip it is a ubiquitous default.
 For example, typical for Linux is `p7zip-full` package, and then you can use `7z x -y release.7z`
 within `cmd.after`, where `-y` is to avoid input prompts.
 
+### TIPS
+
+For more ideas and examples, see [TIPS] Wiki page.
+
+[TIPS]:https://github.com/vitaly-t/sftp-zip-deploy/wiki/TIPS
 [onZipReady]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L82
 [onZipDeployed]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L104
 [onCmdOutput]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L127
