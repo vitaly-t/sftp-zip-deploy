@@ -126,8 +126,6 @@ Both `.zip` and `.7z` archives are created by the bundled 7-zip. The `zipOptions
 percent progress for zip too. Passwords on zip archives use AES-256 encryption, which
 older `unzip` builds cannot extract (use `7z x` instead).
 
-> **Breaking change:** `zipOptions` no longer accepts the `zip-a-folder` options for zip archives.
-
 ### 7-zip Archives
 
 When using `zipFile` with `.7z` file extension, a 7-zip archive is created instead of zip.
@@ -144,9 +142,8 @@ within `cmd.after`, where `-y` is to avoid input prompts.
 For more ideas and examples, see [TIPS] Wiki page.
 
 [TIPS]:https://github.com/vitaly-t/sftp-zip-deploy/wiki/TIPS
-[onZipReady]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L82
-[onZipDeployed]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L104
-[onCmdOutput]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L127
-[onUploadStep]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L146
-[ISftpZipDeployConfig]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L10
-
+[onZipReady]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L78
+[onZipDeployed]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L100
+[onCmdOutput]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L123
+[onUploadStep]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L142
+[ISftpZipDeployConfig]:https://github.com/vitaly-t/sftp-zip-deploy/blob/main/src/types.ts#L9
