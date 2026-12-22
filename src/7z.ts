@@ -26,11 +26,6 @@ export interface IArchiveOptions {
     onProgress?: (percent: number) => void;
 }
 
-/**
- * Alias kept for backward compatibility.
- */
-export type I7zipOptions = IArchiveOptions;
-
 export type ArchiveType = '7z' | 'zip';
 
 /**
@@ -58,7 +53,9 @@ export function build7zArgs(type: ArchiveType, opt?: IArchiveOptions): string[] 
  *
  * @internal
  */
-export function pack7z(srcDir: string, zipPath: string, type: ArchiveType, opt?: IArchiveOptions): Promise<{ count: number }> {
+export function pack7z(srcDir: string, zipPath: string, type: ArchiveType, opt?: IArchiveOptions): Promise<{
+    count: number
+}> {
     return new Promise((resolve, reject) => {
         const args = build7zArgs(type, opt);
         let count = 0;

@@ -1,6 +1,6 @@
 {
   "name": "sftp-zip-deploy",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Zip and deploy a folder via SFTP",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -32,11 +32,11 @@
     "node": ">=22.13"
   },
   "dependencies": {
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "7z-bin": "26.6.1",
     "ssh2-sftp-client": "13.0.1"
   },
   "devDependencies": {
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }

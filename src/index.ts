@@ -6,7 +6,7 @@ import {executeCommand, fixWindowsPath} from './utils.ts';
 import {pack7z} from './7z.ts';
 import fs from 'fs/promises';
 
-export type {I7zipOptions, IArchiveOptions} from './7z.ts';
+export type {IArchiveOptions} from './7z.ts';
 export type {ISftpZipDeployConfig, IZipDeploySummary, ZipType} from './types.ts';
 export type {SftpConnectConfig} from 'ssh2-sftp-client';
 
