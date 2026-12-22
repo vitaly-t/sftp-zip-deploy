@@ -4,7 +4,9 @@ import path from 'node:path';
 import test from 'node:test';
 import {mkdtemp, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import SftpClient from 'ssh2-sftp-client';
-import {pack7z, patch7zDir} from '../src/7z.ts';
+import {pack7z, patch7zDir, build7zArgs} from '../src/7z.ts';
+import {execFileSync} from 'node:child_process';
+import {path7z} from '7z-bin';
 import {zipAndDeploy, type ZipType} from '../src/index.ts';
 
 async function fixture(): Promise<{ root: string; dir: string; archive: string }> {
@@ -98,11 +100,33 @@ test('patch7zDir ensures the path ends with /*', () => {
     }
 });
 
+test('build7zArgs sets explicit archive type and zip AES encryption', () => {
+    assert.deepEqual(build7zArgs('7z', {compression: 9, password: 'p'}), ['a', '-t7z', '-mx9', '-pp']);
+    assert.deepEqual(build7zArgs('zip', {compression: 5}), ['a', '-tzip', '-mx5']);
+    assert.deepEqual(build7zArgs('zip', {password: 'p'}), ['a', '-tzip', '-pp', '-mem=AES256']);
+});
+
+test('pack7z creates a zip with folder contents at the archive root', async (t) => {
+    const {root, dir} = await fixture();
+    t.after(() => rm(root, {recursive: true, force: true}));
+    const archive = path.join(root, 'release.zip');
+
+    const progress: number[] = [];
+    const {count} = await pack7z(dir, archive, 'zip', {compression: 9, onProgress: p => progress.push(p)});
+
+    assert.equal(count, 2);
+    assert.equal((await readFile(archive)).subarray(0, 2).toString(), 'PK');
+    assert.equal(progress.at(-1), 100);
+    const out = execFileSync(path7z, ['l', '-slt', archive]).toString();
+    assert.match(out, /^Path = hello\.txt$/m);
+    assert.match(out, /^Path = nested[\\/]data\.json$/m);
+});
+
 test('pack7z creates a real 7z archive with compression and password options', async (t) => {
     const {root, dir, archive} = await fixture();
     t.after(() => rm(root, {recursive: true, force: true}));
 
-    await pack7z(dir, archive, {compression: 9, password: 'test-password'});
+    await pack7z(dir, archive, '7z', {compression: 9, password: 'test-password'});
 
     const bytes = await readFile(archive);
     const size = (await stat(archive)).size;

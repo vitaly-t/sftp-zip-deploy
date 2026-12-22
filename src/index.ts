@@ -3,13 +3,10 @@ import SftpClient from 'ssh2-sftp-client';
 import {stat, mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {executeCommand, fixWindowsPath} from './utils.ts';
-import {zip} from 'zip-a-folder';
-import type {ZipArchiveOptions} from 'zip-a-folder';
 import {pack7z} from './7z.ts';
-import type {I7zipOptions} from './7z.ts';
 import fs from 'fs/promises';
 
-export type {I7zipOptions} from './7z.ts';
+export type {I7zipOptions, IArchiveOptions} from './7z.ts';
 export type {ISftpZipDeployConfig, IZipDeploySummary, ZipType} from './types.ts';
 export type {SftpConnectConfig} from 'ssh2-sftp-client';
 
@@ -19,7 +16,7 @@ export type {SftpConnectConfig} from 'ssh2-sftp-client';
 const chunkSize = 131072;
 
 // Check for 7z file extension used in zipFile,
-// so we switch the compression engine to 7z:
+// so we create a 7z archive instead of zip:
 const is_7z = (s: string) =>
     s.trim().toLowerCase().endsWith('.7z');
 
@@ -44,13 +41,9 @@ export async function zipAndDeploy(cfg: ISftpZipDeployConfig): Promise<IZipDeplo
             await executeCommand(sftp, before, (err, std) => cfg.onCmdOutput?.call(cfg, {cmd: before, err, std, zt}));
         }
         await mkdir(path.dirname(zipPath), {recursive: true});
-        let count: number;
-        if (zt === '7z') {
-            await fs.rm(zipPath, {force: true});
-            count = (await pack7z(cfg.srcDir, zipPath, cfg.zipOptions as I7zipOptions)).count;
-        } else {
-            count = (await zip(cfg.srcDir, zipPath, cfg.zipOptions as ZipArchiveOptions)).count;
-        }
+        // 7z appends to an existing archive, so start from scratch:
+        await fs.rm(zipPath, {force: true});
+        const count = (await pack7z(cfg.srcDir, zipPath, zt, cfg.zipOptions)).count;
         const {size} = await stat(zipPath);
         cfg.onZipReady?.call(cfg, {localPath: zipPath, count, size, zt});
         const remoteDir = fixWindowsPath(cfg.destDir);

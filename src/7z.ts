@@ -4,7 +4,7 @@ import {path7z} from '7z-bin';
 /**
  * Options to be passed into `zipOptions`.
  */
-export interface I7zipOptions {
+export interface IArchiveOptions {
     /**
      * Compression level (1 - 9):
      * 1 - fastest
@@ -15,6 +15,8 @@ export interface I7zipOptions {
 
     /**
      * Sets password on the archive.
+     *
+     * For `.zip` archives, AES-256 encryption is used.
      */
     password?: string;
 
@@ -25,21 +27,41 @@ export interface I7zipOptions {
 }
 
 /**
- * Compresses a folder into a 7-zip file as specified in the path,
+ * Alias kept for backward compatibility.
+ */
+export type I7zipOptions = IArchiveOptions;
+
+export type ArchiveType = '7z' | 'zip';
+
+/**
+ * Builds command-line arguments for 7z, excluding the paths.
+ *
+ * @internal
+ */
+export function build7zArgs(type: ArchiveType, opt?: IArchiveOptions): string[] {
+    const args = ['a', `-t${type}`];
+    if (opt?.compression) {
+        args.push(`-mx${opt.compression}`);
+    }
+    if (opt?.password) {
+        args.push(`-p${opt.password}`);
+        if (type === 'zip') {
+            args.push('-mem=AES256');
+        }
+    }
+    return args;
+}
+
+/**
+ * Compresses a folder into a 7z or zip archive as specified in the path,
  * and resolves with the number of files in the new archive.
  *
  * @internal
  */
-export function pack7z(srcDir: string, zipPath: string, opt?: I7zipOptions): Promise<{ count: number }> {
+export function pack7z(srcDir: string, zipPath: string, type: ArchiveType, opt?: IArchiveOptions): Promise<{ count: number }> {
     return new Promise((resolve, reject) => {
-        const args = ['a'];
+        const args = build7zArgs(type, opt);
         let count = 0;
-        if (opt?.compression) {
-            args.push(`-mx${opt?.compression}`);
-        }
-        if (opt?.password) {
-            args.push(`-p${opt.password}`);
-        }
         const tracking = typeof opt?.onProgress === 'function';
         if (tracking) {
             args.push('-aoa', '-bsp1');

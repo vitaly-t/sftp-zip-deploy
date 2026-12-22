@@ -119,9 +119,18 @@ function throttle(delay: number, fn: (this: any, ...a: any[]) => void) {
 
 </details>
 
+### Archive Engine
+
+Both `.zip` and `.7z` archives are created by the bundled 7-zip. The `zipOptions` object
+(`compression`, `password`, `onProgress`) applies to both types, and `onProgress` reports real
+percent progress for zip too. Passwords on zip archives use AES-256 encryption, which
+older `unzip` builds cannot extract (use `7z x` instead).
+
+> **Breaking change:** `zipOptions` no longer accepts the `zip-a-folder` options for zip archives.
+
 ### 7-zip Archives
 
-When using `zipFile` with `.7z` file extension, it automatically changes the compression to 7-zip.
+When using `zipFile` with `.7z` file extension, a 7-zip archive is created instead of zip.
 
 7-zip compression is significantly faster and more efficient, often 60% better for text, source code
 and documents than zip. The only downside, you may need to install 7z unpacking tools on the server,

@@ -34,8 +34,7 @@
   "dependencies": {
     "@types/node": "26.6.11",
     "7z-bin": "26.6.1",
-    "ssh2-sftp-client": "13.0.1",
-    "zip-a-folder": "7.3.0"
+    "ssh2-sftp-client": "13.0.1"
   },
   "devDependencies": {
     "typescript": "7.0.2"

@@ -1,6 +1,5 @@
 import type {SftpConnectConfig} from 'ssh2-sftp-client';
-import type {ZipArchiveOptions} from 'zip-a-folder';
-import type {I7zipOptions} from './7z.ts';
+import type {IArchiveOptions} from './7z.ts';
 
 export type ZipType = 'zip' | '7z';
 
@@ -31,20 +30,17 @@ export interface ISftpZipDeployConfig {
      * Optional local path + name for the local zip file.
      * It defaults to './release.zip'
      *
-     * If the file name ends with `.7z`, the compression engine
-     * will automatically change to 7-zip.
+     * If the file name ends with `.7z`, a 7-zip archive is created,
+     * otherwise a zip archive. Both are produced by the bundled 7-zip.
      *
      * If the directory doesn't exist, it is created recursively.
      */
     zipFile?: string;
 
     /**
-     * Options to be passed into the archiving engine:
-     *
-     *  - type `ZipArchiveOptions` is used for ZIP compression;
-     *  - type `I7zipOptions` is used for 7-zip compression.
+     * Options for the archiving engine (7-zip), used for both ZIP and 7z.
      */
-    zipOptions?: ZipArchiveOptions | I7zipOptions;
+    zipOptions?: IArchiveOptions;
 
     /**
      * Optional commands to execute before / after deploying the zip file.
