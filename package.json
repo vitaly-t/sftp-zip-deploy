@@ -32,11 +32,11 @@
     "node": ">=22.13"
   },
   "dependencies": {
-    "@types/node": "26.6.12",
     "7z-bin": "26.6.1",
     "ssh2-sftp-client": "13.0.1"
   },
   "devDependencies": {
+    "@types/node": "26.6.12",
     "typescript": "7.1.2"
   }
 }
