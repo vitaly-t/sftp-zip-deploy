@@ -3,13 +3,18 @@
     "target": "esnext",
     "module": "nodenext",
     "moduleResolution": "nodenext",
-    "esModuleInterop": true,
     "noUnusedLocals": true,
-    "ignoreDeprecations": "6.0",
     "outDir": "../dist",
+    "types": [
+      "node"
+    ],
     "declaration": true,
     "stripInternal": true,
-    "strictBindCallApply": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "strict": true,
+    "rootDir": ".",
     "rewriteRelativeImportExtensions": true
   },
   "include": [
